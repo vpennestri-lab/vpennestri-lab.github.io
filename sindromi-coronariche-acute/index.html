@@ -74,8 +74,8 @@ input[type=number],select{width:100%;padding:10px;border:1px solid #cdd6de;borde
 .leads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .leads.six{grid-template-columns:repeat(6,1fr)}
 .leads.extra{grid-template-columns:repeat(5,1fr);margin-top:6px}
-.lead{border:2px solid var(--line);background:#fff;border-radius:10px;padding:13px 0;min-height:48px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
-.lead small{display:block;font-size:10.5px;font-weight:600;color:var(--soft);margin-top:1px}
+.lead{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;min-height:52px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
+.lead small{display:block;font-size:10px;letter-spacing:-.01em;font-weight:600;color:var(--soft);margin-top:1px}
 .lead.up{background:var(--red);border-color:var(--red);color:#fff}
 .lead.up small,.lead.dn small{color:#fff}
 .lead.dn{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -99,7 +99,8 @@ details .in{padding:0 14px 12px}
 .ok{color:var(--green);font-weight:700}.ko{color:var(--red);font-weight:700}
 .note{font-size:12.5px;color:var(--soft);background:#fff;border:1px dashed #cdd6de;border-radius:12px;padding:10px 12px;margin-top:16px}
 footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
-@media (max-width:420px){.lead{font-size:14px;padding:9px 0}h2{font-size:18px}}
+.lead .nm{white-space:nowrap}
+@media (max-width:420px){.lead{font-size:13.5px;padding:9px 0}h2{font-size:18px}}
 @media print{nav,.noprint{display:none}section.tab{display:block}}
 </style>
 </head>
@@ -153,13 +154,13 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 /* ---------- lead localizer ---------- */
-const MAIN=[["I"],["II"],["III"],["aVR"],["aVL"],["aVF"]];
-const PREC=[["V1"],["V2"],["V3"],["V4"],["V5"],["V6"]];
-const EXTRA=[["V3R"],["V4R"],["V7"],["V8"],["V9"]];
+const MAIN=[["I","lat. alta"],["II","inferiore"],["III","inferiore"],["aVR","diffusa"],["aVL","lat. alta"],["aVF","inferiore"]];
+const PREC=[["V1","settale"],["V2","settale"],["V3","anteriore"],["V4","anteriore"],["V5","laterale"],["V6","laterale"]];
+const EXTRA=[["V3R","VD"],["V4R","VD"],["V7","posteriore"],["V8","posteriore"],["V9","posteriore"]];
 const S={};
-function mk(arr,host){host.innerHTML=arr.map(([l,s])=>`<button class="lead" data-l="${l}">${l}</button>`).join("");}
+function mk(arr,host){host.innerHTML=arr.map(([l,s])=>`<button class="lead" data-l="${l}"><span class="nm">${l}</span><small>${s}</small></button>`).join("");}
 mk(MAIN,$("#leadsMain"));mk(PREC,$("#leadsPrec"));mk(EXTRA,$("#leadsExtra"));
-function paint(){$$(".lead").forEach(b=>{const v=S[b.dataset.l]||0;b.classList.toggle("up",v===1);b.classList.toggle("dn",v===-1);b.setAttribute("aria-label",b.dataset.l+(v===1?" ST sopraslivellato":v===-1?" ST sottoslivellato":" normale"));});analyze();}
+function paint(){$$(".lead").forEach(b=>{const v=S[b.dataset.l]||0;b.classList.toggle("up",v===1);b.classList.toggle("dn",v===-1);b.querySelector(".nm").textContent=b.dataset.l+(v===1?" ↑":v===-1?" ↓":"");b.setAttribute("aria-label",b.dataset.l+(v===1?" ST sopraslivellato":v===-1?" ST sottoslivellato":" normale"));});analyze();}
 $$(".lead").forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.l,v=S[l]||0;S[l]=v===0?1:v===1?-1:0;paint();}));
 $("#iii2").addEventListener("change",analyze);
 $("#clearLeads").addEventListener("click",()=>{for(const k in S)delete S[k];$("#iii2").checked=false;paint();});
