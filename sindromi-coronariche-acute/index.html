@@ -6,10 +6,8 @@
 <meta name="theme-color" content="#8a1c2b">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SCA Rapida">
-<title>Sindromi Coronariche Acute · Identificazione rapida</title>
-<meta name="claude:search" content="Strumento clinico in italiano per riconoscere rapidamente le sindromi coronariche acute. Si toccano le derivazioni ECG con ST sopra o sottoslivellato per ottenere parete, coronaria probabile, reciproci e complicanze; include equivalenti STEMI, algoritmo troponina 0h/1h, punteggi GRACE e HEART e tempi di riperfusione. Schede a tab con tracciati ECG schematici.">
+<title>STEMI: parete e coronaria</title>
+<meta name="claude:search" content="Localizzatore ECG in italiano per lo STEMI: si toccano le derivazioni con ST sopraslivellato o sottoslivellato e lo strumento indica parete infartuata, coronaria probabile, reciproci attesi e complicanze da aspettarsi. Una sola schermata con griglia delle 12 derivazioni più destre e posteriori e tabella di riferimento parete-coronaria.">
 <style>
 :root{
 --bg:#f4f6f8;--card:#fff;--ink:#1a2733;--soft:#5b6b78;--line:#e2e8ee;
@@ -107,105 +105,24 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
 <body>
 <header>
 <a class="back" href="https://vpennestri-lab.github.io/">← App Cliniche</a>
-<h1>Sindromi Coronariche Acute</h1>
-<p>Identificazione rapida: ECG, equivalenti STEMI/OMI, sede e coronaria, troponina hs 0/1h, rischio e tempi</p>
+<h1>STEMI: parete e coronaria</h1>
+<p>Segna le derivazioni con ST alterato: parete, coronaria probabile, reciproci e complicanze</p>
 </header>
-
-<nav><div class="tabs" id="tabs">
-<button data-t="percorso" class="on">Percorso</button>
-<button data-t="ecg">ECG: sede e coronaria</button>
-<button data-t="equiv">Equivalenti STEMI/OMI</button>
-<button data-t="trop">Troponina 0/1h</button>
-<button data-t="score">Rischio</button>
-<button data-t="ddx">Diagnosi differenziale</button>
-<button data-t="periop">Perioperatorio</button>
-<button data-t="fonti">Fonti</button>
-</div></nav>
-
 <main>
-
-<!-- ================= PERCORSO ================= -->
-<section class="tab on" id="percorso">
-<h2>Percorso rapido</h2>
-
 <div class="card">
-<div class="step"><div class="num">1</div><div>
-<b>Sospetto clinico di SCA</b>
-<ul class="small">
-<li>Dolore/oppressione toracica retrosternale ≥10–20 min, a riposo o ingravescente, irradiato a braccio, collo, mandibola, dorso o epigastrio.</li>
-<li>Equivalenti: dispnea, sudorazione, nausea, sincope, astenia improvvisa, palpitazioni. Presentazioni atipiche frequenti in <b>donne, anziani, diabetici, IRC, pazienti post-operatori o sedati</b>.</li>
-<li>Escludi subito le altre cause di dolore toracico che uccidono: <b>dissezione aortica, embolia polmonare, tamponamento, pneumotorace iperteso</b>.</li>
-</ul>
-</div></div>
-</div>
-
-<div class="card">
-<div class="step"><div class="num">2</div><div>
-<b>ECG a 12 derivazioni entro 10 minuti dal primo contatto medico (PCM)</b>
-<ul class="small">
-<li>Monitoraggio ECG continuo e defibrillatore disponibile.</li>
-<li>Ripeti l'ECG ogni 15–30 min se il dolore persiste o cambia, e confronta con tracciati precedenti.</li>
-<li>Se ECG non diagnostico ma sospetto alto: <b>V7–V9</b> (parete posteriore) e <b>V3R–V4R</b> (ventricolo destro, sempre nell'inferiore).</li>
-</ul>
-</div></div>
-</div>
-
-<div class="card">
-<div class="step"><div class="num">3</div><div style="flex:1">
-<b>Che cosa mostrano ECG e clinica?</b>
-<div class="choice" id="pathChoice">
-<button class="c-red" data-p="instabile"><b>Paziente instabile</b><span class="small">Shock, arresto/aritmie maligne, EPA da ischemia, dolore refrattario, complicanza meccanica</span></button>
-<button class="c-red" data-p="stemi"><b>STEMI o equivalente (OMI)</b><span class="small">ST↑ in ≥2 derivazioni contigue sopra soglia, oppure pattern equivalente</span></button>
-<button class="c-amber" data-p="nste"><b>Nessun ST↑ persistente</b><span class="small">ST↓, T negative, ECG normale o non diagnostico → NSTE-SCA da confermare</span></button>
-</div>
-<div id="pathOut"></div>
-</div></div>
-</div>
-
-<div class="card noprint">
-<h3>Cronometro dal primo contatto medico</h3>
-<p class="muted small">Avvialo al PCM: segna i tempi obiettivo ESC 2023. Resta attivo anche se ricarichi la pagina.</p>
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-<span class="big timer" id="tmr">00:00</span>
-<button class="btn red" id="tStart">Avvia PCM</button>
-<button class="btn ghost" id="tDx">Segna diagnosi STEMI</button>
-<button class="btn ghost" id="tReset">Azzera</button>
-</div>
-<div id="tInfo" class="small" style="margin-top:8px"></div>
-</div>
-</section>
-
-<!-- ================= ECG ================= -->
-<section class="tab" id="ecg">
-<h2>ECG: quale parete, quale coronaria</h2>
-
-<div class="card">
-<h3>Soglie di sopraslivellamento ST (punto J)</h3>
-<div class="form">
-<div><label>Sesso</label><select id="sx"><option value="M">Uomo</option><option value="F">Donna</option></select></div>
-<div><label>Età (anni)</label><input type="number" id="age" inputmode="numeric" value="60" min="16" max="110"></div>
-</div>
-<div id="thrOut" style="margin-top:10px"></div>
-<p class="muted small">Criterio: nuovo ST↑ al punto J in ≥2 derivazioni contigue, in assenza di IVS o blocco di branca sinistra (4ª Definizione Universale di IM, ESC 2023). 1 mm = 0,1 mV. In un paziente con dolore in atto, un ST↑ sotto soglia ma con T iperacute o reciproci va considerato OMI fino a prova contraria.</p>
-</div>
-
-<div class="card">
-<h3>Localizzatore interattivo</h3>
-<p class="muted small">Tocca una derivazione per segnarla: 1 tocco = <b>ST↑</b>, 2 tocchi = <b>ST↓</b>, 3 tocchi = normale.</p>
-<div class="legend"><span class="l-up">ST sopraslivellato</span><span class="l-dn">ST sottoslivellato</span><span class="l-no">Normale</span></div>
+<p class="muted small" style="margin-top:0">Tocca una derivazione: 1 tocco = <b>ST↑</b>, 2 tocchi = <b>ST↓</b>, 3 tocchi = normale.</p>
 <div class="leads" id="leadsMain"></div>
-<p class="muted small" style="margin:10px 0 2px">Derivazioni aggiuntive (destre e posteriori)</p>
+<p class="muted small" style="margin:10px 0 2px">Derivazioni destre e posteriori</p>
 <div class="leads extra" id="leadsExtra"></div>
-<label class="row" style="margin-top:8px"><input type="checkbox" id="iii2"><span class="small"><b>ST↑ in III maggiore che in II</b> (utile nell'inferiore per distinguere coronaria destra da circonflessa)</span></label>
+<label class="row" style="margin-top:8px"><input type="checkbox" id="iii2"><span class="small"><b>ST↑ in III maggiore che in II</b></span></label>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
 <button class="btn ghost" id="clearLeads">Azzera</button>
-<span class="muted small" style="align-self:center">Esempi:</span>
-<button class="btn ghost" data-ex="ant">Anteriore</button>
-<button class="btn ghost" data-ex="inf">Inferiore + VD</button>
-<button class="btn ghost" data-ex="post">Posteriore</button>
-<button class="btn ghost" data-ex="lm">Tronco comune</button>
+<button class="btn ghost" data-ex="ant">Es. anteriore</button>
+<button class="btn ghost" data-ex="inf">Es. inferiore + VD</button>
+<button class="btn ghost" data-ex="post">Es. posteriore</button>
 </div>
 <div id="leadOut"></div>
+<p class="muted small" style="margin-bottom:0"><b>Soglie ST↑ al punto J</b> in ≥2 derivazioni contigue: V2–V3 ≥2 mm (uomo ≥40 anni), ≥2,5 mm (uomo &lt;40), ≥1,5 mm (donna); altre derivazioni ≥1 mm; V7–V9 e V3R–V4R ≥0,5 mm.</p>
 </div>
 
 <div class="card">
@@ -224,363 +141,13 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
 </table></div>
 <p class="muted small">Sono schemi abituali: anatomia, dominanza e circoli collaterali variano. L'arteria colpevole la conferma la coronarografia.</p>
 </div>
-
-<div class="card">
-<h3>Complicanze da aspettarsi per sede</h3>
-<div class="grid2">
-<div class="box b-red"><h4>Anteriore (IVA)</h4><ul class="small">
-<li>Disfunzione VS estesa, scompenso acuto, <b>shock cardiogeno</b></li>
-<li>TV/FV</li>
-<li>Nuovo blocco di branca, <b>BAV infranodale</b> (Mobitz II, BAV III a QRS largo): spesso necessita di pacing, prognosi peggiore</li>
-<li>Aneurisma VS e trombo apicale, rottura del setto (DIV), rottura di parete libera</li></ul></div>
-<div class="box b-amber"><h4>Inferiore (coronaria destra)</h4><ul class="small">
-<li>Bradicardia sinusale e <b>BAV nodale</b>: spesso transitorio, risponde all'atropina</li>
-<li>Riflesso di Bezold-Jarisch (ipotensione e bradicardia)</li>
-<li><b>Infarto del ventricolo destro</b></li>
-<li>Insufficienza mitralica acuta da rottura del <b>muscolo papillare posteromediale</b> (irrorato da un solo vaso)</li></ul></div>
-<div class="box b-blue"><h4>Ventricolo destro</h4><ul class="small">
-<li>Ipotensione, giugulari turgide, polmoni liberi</li>
-<li>Precarico-dipendente: <b>evita nitrati</b>, diuretici e vasodilatatori; fluidi a boli cauti sotto monitoraggio</li>
-<li>Mal tollera la perdita di sincronia AV (BAV, FA): pacing sequenziale se serve; inotropi se refrattario</li></ul></div>
-<div class="box b-grey"><h4>Laterale e posteriore (circonflessa)</h4><ul class="small">
-<li>Territorio "elettricamente silente": ECG a 12 derivazioni spesso poco sensibile, con <b>rischio di ritardo nella riperfusione</b></li>
-<li>Insufficienza mitralica, fibrillazione atriale</li>
-<li>Usa V7–V9 ed ecocardiogramma (ipocinesia regionale)</li></ul></div>
-</div>
-</div>
-</section>
-
-<!-- ================= EQUIVALENTI ================= -->
-<section class="tab" id="equiv">
-<h2>Equivalenti STEMI e infarto da occlusione (OMI)</h2>
-<div class="box b-red small"><b>Perché contano:</b> circa un quarto degli infarti con coronaria occlusa non soddisfa i criteri classici di ST↑. ESC 2023 raccomanda la strategia di PCI primaria anche in presenza di blocco di branca (sinistra o destra) o ritmo da pacemaker con sospetta ischemia in atto, infarto posteriore isolato e ST↓ diffuso con ST↑ in aVR in paziente instabile.</div>
-<p class="muted small">I tracciati sono schemi didattici, non in scala.</p>
-<div id="equivList"></div>
-
-<div class="card" id="sgCalc">
-<h3>Blocco di branca sinistra o ritmo da pacemaker: criteri di Sgarbossa</h3>
-<label class="row"><input type="checkbox" class="sg" data-v="5"><span><b>ST↑ concordante ≥1 mm</b> in una derivazione con QRS positivo (5 punti)</span></label>
-<label class="row"><input type="checkbox" class="sg" data-v="3"><span><b>ST↓ concordante ≥1 mm in V1–V3</b> (3 punti)</span></label>
-<label class="row"><input type="checkbox" class="sg" data-v="2"><span><b>ST↑ discordante ≥5 mm</b> in una derivazione con QRS negativo (2 punti, criterio originale)</span></label>
-<h3>Criterio di Smith (Sgarbossa modificato)</h3>
-<p class="muted small">Nella derivazione con ST↑ discordante più marcato: rapporto tra ST (mm) e ampiezza dell'onda S (mm).</p>
-<div class="form">
-<div><label>ST↑ al punto J (mm)</label><input type="number" id="smST" step="0.5" inputmode="decimal"></div>
-<div><label>Profondità onda S (mm)</label><input type="number" id="smS" step="0.5" inputmode="decimal"></div>
-</div>
-<div id="sgOut" style="margin-top:10px"></div>
-</div>
-</section>
-
-<!-- ================= TROPONINA ================= -->
-<section class="tab" id="trop">
-<h2>Troponina ad alta sensibilità: algoritmo ESC 0h/1h</h2>
-<div class="box b-amber small">Si applica solo a pazienti <b>senza ST↑ persistente</b> e senza instabilità. I valori soglia sono specifici del dosaggio: <b>verifica il kit in uso nel tuo laboratorio</b>. In alternativa ESC 2023 accetta l'algoritmo 0h/2h.</div>
-<div class="card">
-<div class="form">
-<div style="grid-column:1/-1"><label>Dosaggio</label><select id="assay"></select></div>
-<div><label>hs-cTn 0h (ng/L)</label><input type="number" id="t0" inputmode="decimal" step="0.1"></div>
-<div><label>hs-cTn 1h (ng/L)</label><input type="number" id="t1" inputmode="decimal" step="0.1"></div>
-<div style="grid-column:1/-1"><label class="row" style="border:0;padding:4px 0;color:var(--ink);font-weight:400;font-size:14px"><input type="checkbox" id="late"> Esordio del dolore &gt;3 ore prima del prelievo 0h</label></div>
-</div>
-<div id="custom" style="display:none;margin-top:10px" class="form">
-<div><label>0h molto basso &lt;</label><input type="number" id="c_vl"></div>
-<div><label>0h basso &lt;</label><input type="number" id="c_lo"></div>
-<div><label>Δ1h esclusione &lt;</label><input type="number" id="c_dn"></div>
-<div><label>0h alto ≥</label><input type="number" id="c_hi"></div>
-<div><label>Δ1h conferma ≥</label><input type="number" id="c_di"></div>
-</div>
-<div id="tropOut" style="margin-top:12px"></div>
-<div id="tropTbl" class="small" style="margin-top:8px"></div>
-</div>
-<div class="card small">
-<h3>Come leggerlo</h3>
-<ul>
-<li><b>Esclusione</b>: valore predittivo negativo per IM superiore al 99%. Valuta comunque la diagnosi alternativa e, se il sospetto resta, un test non invasivo (TC coronarica o test funzionale).</li>
-<li><b>Osservazione</b>: 3ª misurazione a 3 h, ecocardiogramma, rivaluta la clinica. Molti pazienti hanno danno miocardico non ischemico.</li>
-<li><b>Conferma</b>: alta probabilità di NSTEMI, ma un valore alto <b>non è sinonimo di IM di tipo 1</b>: considera IM di tipo 2 (anemia, tachiaritmia, ipotensione, ipossiemia), miocardite, embolia polmonare, scompenso, sepsi, Takotsubo, IRC.</li>
-<li>Dolore iniziato da meno di 1 ora: la 1ª troponina può essere ancora bassa, quindi serve il prelievo seriale.</li>
-</ul>
-</div>
-</section>
-
-<!-- ================= RISCHIO ================= -->
-<section class="tab" id="score">
-<h2>Stratificazione del rischio e tempi della coronarografia</h2>
-
-<div class="card">
-<h3>NSTE-SCA: quando la coronarografia (ESC 2023)</h3>
-<div class="box b-red"><h4>Immediata (&lt;2 ore): rischio molto alto</h4><ul class="small">
-<li>Instabilità emodinamica o shock cardiogeno</li><li>Dolore ricorrente o refrattario alla terapia medica</li><li>Aritmie potenzialmente fatali o arresto cardiaco dopo la presentazione</li><li>Complicanze meccaniche</li><li>Scompenso acuto chiaramente da ischemia</li><li>Alterazioni dinamiche ricorrenti di ST/T, specie ST↑ intermittente</li></ul></div>
-<div class="box b-amber"><h4>Precoce (&lt;24 ore): rischio alto</h4><ul class="small">
-<li>NSTEMI confermato dagli algoritmi della troponina hs</li><li>Alterazioni dinamiche di ST/T (sintomatiche o silenti)</li><li>ST↑ transitorio</li><li>GRACE &gt;140</li></ul></div>
-<div class="box b-green"><h4>Selettiva: nessun criterio di rischio alto</h4><p class="small">Strategia guidata da test non invasivi (TC coronarica, test da sforzo o imaging funzionale) in base al sospetto clinico.</p></div>
-</div>
-
-<div class="card">
-<h3>Punteggio GRACE (mortalità intraospedaliera)</h3>
-<div class="form">
-<div><label>Età (anni)</label><input type="number" id="gAge" inputmode="numeric"></div>
-<div><label>Frequenza cardiaca (bpm)</label><input type="number" id="gHR" inputmode="numeric"></div>
-<div><label>PA sistolica (mmHg)</label><input type="number" id="gSBP" inputmode="numeric"></div>
-<div><label>Creatinina (mg/dL)</label><input type="number" id="gCr" step="0.01" inputmode="decimal"></div>
-<div style="grid-column:1/-1"><label>Classe Killip</label><select id="gK">
-<option value="0">I: nessun segno di scompenso</option>
-<option value="20">II: rantoli, terzo tono, giugulari turgide</option>
-<option value="39">III: edema polmonare acuto</option>
-<option value="59">IV: shock cardiogeno</option></select></div>
-</div>
-<label class="row"><input type="checkbox" id="gArr"><span>Arresto cardiaco all'ingresso</span></label>
-<label class="row"><input type="checkbox" id="gST"><span>Deviazione del tratto ST</span></label>
-<label class="row"><input type="checkbox" id="gEnz"><span>Marcatori di necrosi elevati</span></label>
-<div id="gOut" style="margin-top:10px"></div>
-</div>
-
-<div class="card">
-<h3>HEART score (dolore toracico indifferenziato in PS)</h3>
-<div class="form">
-<div><label>Anamnesi</label><select class="hs"><option value="0">Poco sospetta</option><option value="1">Moderatamente sospetta</option><option value="2">Altamente sospetta</option></select></div>
-<div><label>ECG</label><select class="hs"><option value="0">Normale</option><option value="1">Alterazioni aspecifiche della ripolarizzazione (BBS, IVS, PM, digitale)</option><option value="2">ST↓ significativo</option></select></div>
-<div><label>Età</label><select class="hs"><option value="0">&lt;45 anni</option><option value="1">45–64 anni</option><option value="2">≥65 anni</option></select></div>
-<div><label>Fattori di rischio</label><select class="hs"><option value="0">Nessuno</option><option value="1">1–2</option><option value="2">≥3 o aterosclerosi nota</option></select></div>
-<div><label>Troponina</label><select class="hs"><option value="0">≤ limite normale</option><option value="1">1–3 volte il limite</option><option value="2">&gt;3 volte il limite</option></select></div>
-</div>
-<div id="hOut" style="margin-top:10px"></div>
-<p class="muted small">Fattori di rischio: ipertensione, ipercolesterolemia, diabete, obesità (BMI &gt;30), fumo (attuale o cessato da &lt;3 mesi), familiarità. L'HEART score non sostituisce l'algoritmo della troponina hs; è utile per decidere la dimissione nei pazienti a basso rischio.</p>
-</div>
-
-<div class="card">
-<h3>STEMI: tempi della riperfusione (ESC 2023)</h3>
-<div class="tl">
-<span class="t">≤10 min</span><span>dal PCM alla diagnosi ECG di STEMI</span>
-<span class="t">≤60 min</span><span>dalla diagnosi al passaggio della guida, se il paziente arriva in un centro con emodinamica</span>
-<span class="t">≤90 min</span><span>dalla diagnosi al passaggio della guida, se il paziente viene trasferito</span>
-<span class="t">&gt;120 min</span><span>ritardo atteso per la PCI primaria: preferisci la <b>fibrinolisi entro 10 min dalla diagnosi</b> (se entro 12 h dai sintomi e senza controindicazioni)</span>
-<span class="t">60–90 min</span><span>dopo fibrinolisi: se la risoluzione dell'ST è inferiore al 50% → PCI di salvataggio immediata</span>
-<span class="t">2–24 h</span><span>dopo fibrinolisi efficace: coronarografia di routine</span>
-</div>
-<ul class="small" style="margin-top:10px">
-<li><b>Entro 12 h dai sintomi</b>: riperfusione indicata.</li>
-<li><b>Oltre 12 h</b>: PCI primaria se sintomi persistenti, instabilità emodinamica o aritmie maligne.</li>
-<li><b>12–48 h, asintomatico</b>: PCI primaria da considerare.</li>
-<li><b>Oltre 48 h, asintomatico</b>: non indicata la PCI di routine della coronaria colpevole occlusa.</li>
-</ul>
-</div>
-</section>
-
-<!-- ================= DDX ================= -->
-<section class="tab" id="ddx">
-<h2>Diagnosi differenziale</h2>
-<div class="card">
-<h3>Definizioni (4ª Definizione Universale di IM)</h3>
-<ul class="small">
-<li><b>Danno miocardico</b>: almeno un valore di troponina sopra il 99° percentile del limite superiore di riferimento; acuto se c'è un aumento o una diminuzione.</li>
-<li><b>Infarto miocardico acuto</b>: danno miocardico acuto più almeno uno tra sintomi ischemici, nuove alterazioni ischemiche all'ECG, nuove onde Q patologiche, nuova perdita di miocardio vitale o nuova acinesia regionale all'imaging, trombo coronarico all'angiografia.</li>
-<li><b>Tipo 1</b>: aterotrombotico (rottura o erosione di placca). <b>Tipo 2</b>: squilibrio tra apporto e richiesta di O₂ (anemia, ipotensione, tachiaritmia, ipossiemia, spasmo). <b>Tipo 3</b>: morte cardiaca prima del dosaggio dei biomarcatori. <b>Tipo 4–5</b>: correlato a PCI o a bypass.</li>
-<li><b>MINOCA</b>: IM con coronarie senza stenosi ≥50%. Va cercata la causa: RM cardiaca, considera dissezione spontanea (SCAD), spasmo, embolia, Takotsubo, miocardite.</li>
-<li><b>Angina instabile</b>: ischemia a riposo o ingravescente senza aumento della troponina; con la troponina hs è sempre più rara.</li>
-</ul>
-</div>
-
-<div class="card">
-<h3>Simulatori di STEMI (ST↑ non da occlusione)</h3>
-<div class="tw"><table>
-<tr><th>Condizione</th><th>Indizi ECG e clinici</th></tr>
-<tr><td>Pericardite</td><td>ST↑ diffuso e concavo, non limitato a un territorio, <b>sottoslivellamento del PR</b>, ST↓ solo in aVR e V1, nessun reciproco, segno di Spodick (TP discendente), sfregamento</td></tr>
-<tr><td>Ripolarizzazione precoce</td><td>Giovani, ST↑ concavo con J notch nelle precordiali medie e laterali, T ampie ma proporzionate al QRS, tracciato stabile nel tempo</td></tr>
-<tr><td>Ipertrofia VS</td><td>ST↑ discordante in V1–V3 con S profonde; ST↓ e T negative (strain) in V5–V6, I, aVL</td></tr>
-<tr><td>Blocco di branca sinistra e pacing</td><td>Alterazioni discordanti attese: applica Sgarbossa e Smith</td></tr>
-<tr><td>Aneurisma del VS</td><td>Onde Q con ST↑ persistente da settimane; T relativamente piccole (nelle 4 derivazioni V1–V4 rapporto ampiezza T/QRS &lt;0,36 suggerisce aneurisma)</td></tr>
-<tr><td>Takotsubo</td><td>ST↑ anteriore esteso spesso senza reciproci, raro ST↓ in V1; donna in post-menopausa, stress, catecolamine; acinesia che supera un singolo territorio coronarico</td></tr>
-<tr><td>Brugada</td><td>ST↑ "a tenda" in V1–V2 con T negativa; febbre, farmaci bloccanti dei canali del sodio</td></tr>
-<tr><td>Iperkaliemia</td><td>T alte e appuntite a base stretta, QRS largo, P appiattite; ST↑ in V1–V2 e aVR possibile</td></tr>
-<tr><td>Ipotermia</td><td>Onda J di Osborn, bradicardia, QT lungo</td></tr>
-<tr><td>Embolia polmonare</td><td>Tachicardia, T negative in V1–V4 e III, S1Q3T3, BBD, sovraccarico VD; ST↑ in V1 e aVR possibile</td></tr>
-<tr><td>Emorragia intracranica</td><td>T giganti negative ("cerebrali"), QT lungo, a volte ST↑</td></tr>
-<tr><td>Miocardite</td><td>ST↑ focale o diffuso, troponina elevata, febbre o sindrome virale recente; diagnosi con RM</td></tr>
-</table></div>
-</div>
-
-<div class="card">
-<h3>Non perdere</h3>
-<div class="box b-red small"><b>Dissezione aortica</b>: può coinvolgere l'ostio della coronaria destra e simulare uno STEMI inferiore. Indizi: dolore lancinante migrante verso il dorso, deficit dei polsi o differenza di PA tra le braccia &gt;20 mmHg, deficit neurologico, insufficienza aortica, mediastino allargato. Prima di dare antitrombotici, fai un'ecografia o una TC se il sospetto è concreto.</div>
-<ul class="small">
-<li><b>Embolia polmonare</b>: Wells o Ginevra, D-dimero, angio-TC; ecocardiogramma per il sovraccarico del VD.</li>
-<li><b>Tamponamento</b>: triade di Beck, polso paradosso, ecografia point-of-care.</li>
-<li><b>Pneumotorace iperteso</b>: assenza di murmure vescicolare, ipossiemia, deviazione tracheale, ecografia.</li>
-<li><b>Rottura esofagea (Boerhaave)</b>: vomito, enfisema sottocutaneo, pneumomediastino.</li>
-<li><b>Cause addominali</b>: colecistite, pancreatite e ulcera perforata possono dare alterazioni dell'ST.</li>
-</ul>
-</div>
-</section>
-
-<!-- ================= PERIOP ================= -->
-<section class="tab" id="periop">
-<h2>Contesto perioperatorio</h2>
-<div class="card small">
-<h3>Infarto e danno miocardico perioperatorio</h3>
-<ul>
-<li>Oltre il 90% dei casi è <b>asintomatico</b> per analgesia, sedazione e ventilazione, e si concentra nelle prime 48–72 h: senza la troponina sfugge.</li>
-<li>ESC 2022 (chirurgia non cardiaca): nei pazienti con cardiopatia nota, fattori di rischio (inclusa età ≥65 anni) o sintomi, <b>hs-cTn prima della chirurgia a rischio intermedio o alto e a 24 e 48 h dopo</b>.</li>
-<li>Danno o infarto perioperatorio: aumento della hs-cTn rispetto al basale superiore al limite di riferimento (99° percentile). È associato a mortalità a 30 giorni anche se asintomatico. Valuta con il cardiologo e cerca la causa.</li>
-<li>Il meccanismo più frequente è il <b>tipo 2</b>: correggi tachicardia, ipotensione, anemia, ipossiemia, dolore, brividi e ipotermia.</li>
-</ul>
-<h3>Monitoraggio intraoperatorio</h3>
-<ul>
-<li>L'associazione <b>II + V5</b> rileva circa l'80% degli episodi ischemici intraoperatori; con V4 si supera il 90%.</li>
-<li>Usa il filtro del monitor in modalità <b>diagnostica o ST</b> (0,05 Hz): la modalità "monitor" altera il tratto ST.</li>
-<li>Attiva l'analisi automatica dell'ST quando il monitor la offre, con soglie di allarme impostate.</li>
-<li>Considera l'ecocardiogramma transesofageo: le anomalie della cinetica regionale precedono le alterazioni ECG.</li>
-</ul>
-<h3>STEMI in sala operatoria o nel postoperatorio</h3>
-<ul>
-<li>La PCI primaria resta il trattamento di scelta: chiama subito l'emodinamista.</li>
-<li>Antitrombotici ed eparina vanno <b>condivisi con il chirurgo</b>, bilanciando il rischio emorragico del sito chirurgico.</li>
-<li>La <b>fibrinolisi è controindicata</b> dopo trauma maggiore, chirurgia o trauma cranico nel mese precedente.</li>
-<li>Takotsubo da stress chirurgico o catecolamine esogene: ST↑ senza occlusione coronarica.</li>
-<li>Escludi spasmo coronarico (vasocostrittori, cocaina), embolia gassosa coronarica e ipotensione prolungata.</li>
-</ul>
-</div>
-<p class="small">Per la gestione di antiaggreganti e anticoagulanti in chirurgia vedi l'app <a href="https://vpennestri-lab.github.io/antitrombotici-perioperatorio/">Antitrombotici in Perioperatorio</a>.</p>
-</section>
-
-<!-- ================= FONTI ================= -->
-<section class="tab" id="fonti">
-<h2>Fonti</h2>
-<div class="card small">
-<ol>
-<li>Byrne RA, Rossello X, Coughlan JJ, et al. <b>2023 ESC Guidelines for the management of acute coronary syndromes.</b> Eur Heart J 2023;44:3720–3826. <a href="https://doi.org/10.1093/eurheartj/ehad191">doi:10.1093/eurheartj/ehad191</a></li>
-<li>Rao SV, O'Donoghue ML, Ruel M, et al. <b>2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes.</b> Circulation 2025. <a href="https://doi.org/10.1161/CIR.0000000000001309">doi:10.1161/CIR.0000000000001309</a></li>
-<li>Thygesen K, Alpert JS, Jaffe AS, et al. <b>Fourth Universal Definition of Myocardial Infarction (2018).</b> Eur Heart J 2019;40:237–269. <a href="https://doi.org/10.1093/eurheartj/ehy462">doi:10.1093/eurheartj/ehy462</a></li>
-<li>Halvorsen S, Mehilli J, Cassese S, et al. <b>2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery.</b> Eur Heart J 2022;43:3826–3924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
-<li>Sgarbossa EB, et al. ECG diagnosis of evolving acute MI in the presence of LBBB. N Engl J Med 1996;334:481–487.</li>
-<li>Smith SW, et al. Diagnosis of ST-elevation MI in the presence of LBBB with the ST-elevation to S-wave ratio in a modified Sgarbossa rule. Ann Emerg Med 2012;60:766–776.</li>
-<li>de Winter RJ, et al. A new ECG sign of proximal LAD occlusion. N Engl J Med 2008;359:2071–2073.</li>
-<li>de Zwaan C, Bär FW, Wellens HJ. Characteristic ECG pattern indicating a critical stenosis high in LAD in patients admitted because of impending MI. Am Heart J 1982;103:730–736.</li>
-<li>Granger CB, et al. Predictors of hospital mortality in the Global Registry of Acute Coronary Events (GRACE). Arch Intern Med 2003;163:2345–2353.</li>
-<li>Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. Neth Heart J 2008;16:191–196.</li>
-<li>Aslanger EK, et al. DIagnostic accuracy oF electrocardiogram for acute coronary OCClUsion resuLTing in myocardial infarction (DIFOCCULT study). Int J Cardiol Heart Vasc 2020;30:100603.</li>
-<li>Littmann L. South African flag sign: a teaching tool for easier ECG recognition of high lateral infarct. Am J Emerg Med 2016;34:107–109.</li>
-<li>London MJ, et al. Intraoperative myocardial ischemia: localization by continuous 12-lead electrocardiography. Anesthesiology 1988;69:232–241.</li>
-</ol>
-</div>
-<div class="note">
-<b>Avvertenze.</b> Strumento di consultazione rapida per medici, basato sulle linee guida citate (aggiornamento dicembre 2026). Non sostituisce il giudizio clinico, la lettura dell'ECG da parte di un esperto né i protocolli locali della rete per l'infarto (hub &amp; spoke). Le soglie della troponina dipendono dal dosaggio in uso nel laboratorio. La localizzazione della coronaria colpevole è probabilistica. Nessun dato inserito viene salvato o trasmesso, tranne l'orario del cronometro, che resta solo su questo dispositivo.
-</div>
-</section>
-
+<p class="note">Fonti: linee guida ESC 2023 sulle sindromi coronariche acute; 4ª Definizione Universale di IM (2018). Strumento di consultazione: non sostituisce la lettura esperta dell'ECG, il giudizio clinico né i protocolli locali. Valido senza blocco di branca sinistra, ritmo da pacemaker o ipertrofia VS.</p>
 </main>
-<footer>vpennestri-lab · Vincenzo Pennestrì · Sindromi Coronariche Acute v1 · 12/12/2026</footer>
-
+<footer>vpennestri-lab · Vincenzo Pennestrì · v1 · 12/12/2026</footer>
 <script>
 (function(){
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-
-/* ---------- tabs ---------- */
-function showTab(t){
-  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  $$("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));
-  try{if(location.hash!=="#"+t) history.replaceState(null,"","#"+t);}catch(e){}
-  window.scrollTo({top:0});
-}
-$$("#tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();showTab(a.dataset.go);}});
-if(location.hash && $(location.hash+".tab")) showTab(location.hash.slice(1));
-
-/* ---------- ECG schematic generator ---------- */
-function g(x,mu,s,a){return a*Math.exp(-((x-mu)*(x-mu))/(2*s*s));}
-function sig(x){return 1/(1+Math.exp(-x));}
-function beat(x,o){
-  const w=o.w||1;
-  let y=g(x,.12,.022,o.p==null?1.2:o.p);
-  y+=g(x,.215,.007*w,-(o.q||0));
-  y+=g(x,o.rPos||.235,.009*w,o.r==null?9:o.r);
-  y+=g(x,o.sPos||(.258+.012*(w-1)),.010*w,-(o.s==null?2:o.s));
-  if(o.r2) y+=g(x,.255+.02*(w-1),.009*w,o.r2);
-  const j=.27+.03*(w-1), e=o.stEnd||.46;
-  y+=1.8*(o.st||0)*sig((x-j)/.004)*sig((e-x)/.025);
-  y+=g(x,o.tPos||.45,o.tw||.04,o.t==null?2.5:o.t);
-  if(o.t2) y+=g(x,o.t2Pos||.53,o.t2w||.03,o.t2);
-  return y;
-}
-function ecgSVG(o,label){
-  const W=320,H=o.h||110,base=H*(o.base||.6),k=5,bw=W/2;
-  let d="";
-  for(let px=0;px<=W;px+=1.5){const x=(px%bw)/bw;d+=(px?"L":"M")+px.toFixed(1)+" "+(base-beat(x,o)*k).toFixed(1);}
-  let grid="";
-  for(let x=0;x<=W;x+=k)grid+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${x%(k*5)?"#f6dde0":"#ecbcc2"}" stroke-width="${x%(k*5)?.5:.8}"/>`;
-  for(let y=base%k;y<=H;y+=k)grid+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${Math.round((y-base)/k)%5?"#f6dde0":"#ecbcc2"}" stroke-width="${Math.round((y-base)/k)%5?.5:.8}"/>`;
-  return `<svg class="ecg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${grid}<path d="${d}" fill="none" stroke="#1a2733" stroke-width="1.6" stroke-linejoin="round"/><text x="6" y="14" font-size="11" font-weight="700" fill="#5e0f1c">${label}</text></svg>`;
-}
-
-/* ---------- equivalents ---------- */
-const EQ=[
- {t:"T iperacute",tag:["OMI precoce","p-red"],ecg:[[{t:6,tw:.055,st:.8,r:8,s:1,h:130,base:.68},"V3: T ampia, simmetrica, a base larga"]],
-  c:["T sproporzionatamente alte e larghe rispetto al QRS, con base ampia e ST rettilineo, nelle derivazioni di un territorio.","Sono il primo segno dell'occlusione e precedono l'ST↑: spesso compare un reciproco (ST↓ o T negativa in aVL nell'inferiore)."],
-  a:"Ripeti l'ECG ogni 10–15 min e confronta. Con dolore in atto e reciproco, attiva l'emodinamica."},
- {t:"Pattern di de Winter",tag:["IVA prossimale","p-red"],ecg:[[{st:-2.2,stEnd:.33,t:6,tPos:.41,tw:.04,r:8,s:1,h:130,base:.68},"V3: ST↓ ascendente al J + T alta simmetrica"]],
-  c:["ST↓ ascendente di 1–3 mm al punto J in V1–V6 che prosegue in onde T alte, positive e simmetriche.","Spesso ST↑ di 0,5–1 mm in aVR. Nessun ST↑ nelle precordiali."],
-  a:"Equivalente di occlusione acuta dell'IVA prossimale: gestisci come STEMI (PCI primaria)."},
- {t:"Sindrome di Wellens",tag:["Stenosi critica IVA","p-amber"],ecg:[[{t:1.6,tPos:.40,tw:.03,t2:-1.8,t2Pos:.48,t2w:.03,r:8,s:2},"Tipo A: T bifasica in V2–V3"],[{t:-4,tPos:.45,tw:.045,r:8,s:2},"Tipo B: T profondamente negativa e simmetrica"]],
-  c:["Onde T bifasiche (tipo A, ~25%) o profondamente negative e simmetriche (tipo B, ~75%) in V2–V3, a volte fino a V6.","Si vedono <b>senza dolore</b>, dopo un episodio anginoso. ST isoelettrico o appena sopraslivellato, onde R conservate, niente onde Q."],
-  a:"Stenosi critica dell'IVA prossimale con riperfusione spontanea: alto rischio di occlusione. Coronarografia precoce. <b>Evita i test da sforzo.</b>"},
- {t:"Infarto posteriore",tag:["Circonflessa o coronaria destra","p-red"],ecg:[[{r:13,s:.5,st:-1.6,stEnd:.42,t:1.8,tPos:.47},"V2: R alta, ST↓ orizzontale, T positiva"],[{r:4,s:1,st:1.2,t:2.4},"V8: ST↑ (derivazione posteriore)"]],
-  c:["ST↓ orizzontale in V1–V3 (massimo in V2–V4), con R alta (R/S &gt;1 in V2) e T positiva: è l'immagine speculare dell'ST↑ posteriore.","Conferma con <b>V7–V9: ST↑ ≥0,5 mm</b> (≥1 mm nell'uomo &lt;40 anni). Spesso associato a infarto inferiore o laterale."],
-  a:"ESC 2023: l'infarto posteriore isolato va trattato come STEMI."},
- {t:"ST↓ diffuso con ST↑ in aVR",tag:["Tronco comune o trivasale","p-red"],ecg:[[{st:-1.6,stEnd:.44,t:1.2,r:10,s:1.5},"V5: ST↓ orizzontale"],[{p:-1,q:0,r:1.5,s:7,st:1.3,stEnd:.42,t:-1,tPos:.47},"aVR: ST↑"]],
-  c:["ST↓ ≥1 mm in ≥6 derivazioni (soprattutto infero-laterali) con ST↑ in aVR e/o V1.","Indica ischemia subendocardica diffusa: tronco comune, malattia trivasale o IVA prossimale, ma anche cause non coronariche (anemia, ipotensione, tachiaritmia, post-arresto)."],
-  a:"In un paziente instabile o in shock: coronarografia immediata. Considera la consulenza cardiochirurgica."},
- {t:"Blocco di branca sinistra",tag:["Sgarbossa / Smith","p-amber"],ecg:[[{w:3.2,r:1.5,rPos:.22,s:9,st:2.5,stEnd:.43,t:2,tPos:.46,h:140,base:.5},"V2 con BBS: discordanza attesa"]],
-  c:["In presenza di BBS, noto o nuovo, il criterio ST↑ non vale: le alterazioni discordanti sono attese.","Applica i criteri di <a href='#' data-go='equiv' onclick=\"document.getElementById('sgCalc').scrollIntoView({behavior:'smooth'})\">Sgarbossa e Smith</a>. Un BBS nuovo da solo non equivale a STEMI."],
-  a:"ESC 2023: BBS (o BBD) con clinica di ischemia in atto → strategia di PCI primaria."},
- {t:"Blocco di branca destra",tag:["Prognosi sfavorevole","p-amber"],ecg:[[{w:2.2,r:3,rPos:.225,s:1.5,r2:7,st:1.2,t:2.2},"V1 con BBD e ST↑"]],
-  c:["Il BBD non maschera l'ST↑: la diagnosi di STEMI si fa con i criteri abituali.","Un BBD nuovo con ischemia suggerisce un'occlusione prossimale dell'IVA, spesso con instabilità."],
-  a:"ESC 2023: BBD con sospetta ischemia in atto → strategia di PCI primaria."},
- {t:"Ritmo da pacemaker",tag:["Sgarbossa","p-amber"],ecg:[[{p:0,w:3.2,r:1,s:9,st:2,stEnd:.43,t:2,tPos:.46,h:140,base:.5},"Stimolazione ventricolare destra"]],
-  c:["La stimolazione dal ventricolo destro produce una morfologia simile al BBS: valgono i criteri di Sgarbossa e Smith, con minore sensibilità.","Se possibile e sicuro, il device può essere interrogato per vedere il ritmo spontaneo (attenzione alle T da memoria cardiaca)."],
-  a:"Ritmo da pacemaker con sospetta ischemia in atto → strategia di PCI primaria."},
- {t:"Segno della bandiera sudafricana",tag:["1ª diagonale","p-red"],ecg:[[{r:7,s:1,st:1.3,t:2.4},"I, aVL, V2: ST↑"],[{r:6,s:2,st:-1.2,stEnd:.42,t:-.8,tPos:.47},"III: ST↓ reciproco"]],
-  c:["ST↑ in I, aVL e V2 (non in V3–V5), con ST↓ in III e spesso in aVF.","Nella disposizione a 12 derivazioni ricorda la bandiera: infarto laterale alto da occlusione della 1ª diagonale."],
-  a:"Gestisci come STEMI."},
- {t:"Infarto del ventricolo destro",tag:["Coronaria destra prossimale","p-red"],ecg:[[{r:3,s:3,st:1,t:2},"V4R: ST↑ ≥0,5 mm"]],
-  c:["In ogni STEMI inferiore registra V3R–V4R: ST↑ ≥0,5 mm (≥1 mm nell'uomo &lt;30 anni). Segno transitorio, scompare entro 10–12 h.","Indizi: ST↑ in V1 (a volte V1 &gt; V2), ST↑ in III maggiore che in II, ipotensione con polmoni liberi."],
-  a:"Gestisci come STEMI. Evita nitrati e diuretici e mantieni il precarico."}
-];
-$("#equivList").innerHTML=EQ.map(e=>`<details><summary><span>${e.t} <span class="pill ${e.tag[1]}">${e.tag[0]}</span></span></summary><div class="in">
-${e.ecg.map(x=>ecgSVG(x[0],x[1])).join("")}
-<ul class="small">${e.c.map(c=>`<li>${c}</li>`).join("")}</ul>
-<div class="box b-red small" style="margin-bottom:0"><b>Azione:</b> ${e.a}</div></div></details>`).join("");
-
-/* ---------- Sgarbossa ---------- */
-function sgCalc(){
-  let s=0;$$(".sg").forEach(c=>{if(c.checked)s+=+c.dataset.v;});
-  const st=parseFloat($("#smST").value), sw=parseFloat($("#smS").value);
-  let h=`<div class="box ${s>=3?"b-red":"b-grey"}"><b>Sgarbossa: ${s} punti</b> — ${s>=3?"positivo (≥3): alta specificità per IM acuto":"negativo (&lt;3): la sensibilità è bassa, quindi non esclude l'IM"}</div>`;
-  if(!isNaN(st)&&!isNaN(sw)&&sw>0){
-    const r=st/sw, pos=r>=0.25;
-    h+=`<div class="box ${pos?"b-red":"b-grey"}"><b>Rapporto ST/S = ${r.toFixed(2)}</b> — ${pos?"≥0,25: criterio di Smith positivo, suggestivo di occlusione":"&lt;0,25: criterio di Smith negativo"}</div>`;
-  }
-  $("#sgOut").innerHTML=h;
-}
-$$(".sg").forEach(c=>c.addEventListener("change",sgCalc));["#smST","#smS"].forEach(i=>$(i).addEventListener("input",sgCalc));sgCalc();
-
-/* ---------- thresholds ---------- */
-function thr(){
-  const sx=$("#sx").value, a=parseInt($("#age").value,10)||0;
-  let v23 = sx==="F"?"≥1,5 mm":(a<40?"≥2,5 mm":"≥2 mm");
-  let post = (sx==="M"&&a<40)?"≥1 mm":"≥0,5 mm";
-  let rv = (sx==="M"&&a<30)?"≥1 mm":"≥0,5 mm";
-  $("#thrOut").innerHTML=`<div class="tw"><table>
-  <tr><th>Derivazioni</th><th>ST↑ significativo</th></tr>
-  <tr><td><b>V2–V3</b></td><td><b>${v23}</b> <span class="muted small">(${sx==="F"?"donna, qualsiasi età":(a<40?"uomo &lt;40 anni":"uomo ≥40 anni")})</span></td></tr>
-  <tr><td>Tutte le altre derivazioni standard</td><td>≥1 mm</td></tr>
-  <tr><td>V7–V9 (posteriori)</td><td>${post}</td></tr>
-  <tr><td>V3R–V4R (destre)</td><td>${rv}</td></tr>
-  <tr><td>V1–V3 nel sospetto posteriore</td><td>ST↓ ≥0,5 mm (meglio se ≥1 mm) con T positiva</td></tr></table></div>`;
-}
-$("#sx").addEventListener("change",thr);$("#age").addEventListener("input",thr);thr();
-
 /* ---------- lead localizer ---------- */
 const MAIN=[["I","lat. alta"],["aVR","dx/ tronco"],["V1","settale"],["V4","anteriore"],["II","inferiore"],["aVL","lat. alta"],["V2","settale"],["V5","lat. bassa"],["III","inferiore"],["aVF","inferiore"],["V3","anteriore"],["V6","lat. bassa"]];
 const EXTRA=[["V3R","VD"],["V4R","VD"],["V7","post."],["V8","post."],["V9","post."]];
@@ -655,7 +222,7 @@ function analyze(){
     else F.push({lv:"amber",t:"Solo sottoslivellamento ST",ar:"Il sottoslivellamento non indica la coronaria colpevole",d:[`ST↓ in ${Object.keys(S).filter(D).join(", ")}: ischemia subendocardica, quadro di NSTE-SCA.`,"Escludi un infarto posteriore (V7–V9) e il pattern di de Winter. Troponina hs 0/1h ed ECG seriati.",nDn>=6?"ST↓ in ≥6 derivazioni: controlla aVR.":""].filter(Boolean)});
   }
   let h="";
-  if(stemi) h+=`<div class="box b-red"><h4>Criterio STEMI soddisfatto (se l'ampiezza supera le soglie)</h4><p class="small">Attiva la rete per la PCI primaria. <a href="#" data-go="score">Tempi della riperfusione →</a></p></div>`;
+  if(stemi) h+=`<div class="box b-red"><h4>Criterio STEMI soddisfatto (se l'ampiezza supera le soglie)</h4><p class="small">Attiva la rete per la PCI primaria (diagnosi→guida ≤60 min nel centro hub, ≤90 min se trasferito).</p></div>`;
   h+=F.map(f=>`<div class="box b-${f.lv==="red"?"red":"amber"}"><h4>${f.t}</h4>
   <p class="small"><b>Coronaria probabile:</b> ${f.ar}</p>
   ${f.d&&f.d.length?`<ul class="small">${f.d.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
@@ -664,114 +231,7 @@ function analyze(){
   $("#leadOut").innerHTML=h;
 }
 paint();
-
-/* ---------- path chooser ---------- */
-const PATH={
- instabile:`<div class="box b-red"><h4>Coronarografia immediata (&lt;2 h), qualunque sia l'ECG</h4>
- <ul class="small"><li>Allerta l'emodinamica; se il paziente è in uno spoke, trasferimento immediato.</li>
- <li>Shock: ecocardiogramma subito (complicanze meccaniche, tamponamento, VD), supporto vasoattivo, valuta il supporto meccanico al circolo.</li>
- <li>Arresto rianimato con ST↑: coronarografia immediata. Senza ST↑ e senza instabilità persistente, la coronarografia non è obbligatoriamente immediata.</li>
- <li>Escludi dissezione aortica ed embolia polmonare se il quadro lo suggerisce.</li></ul></div>`,
- stemi:`<div class="box b-red"><h4>STEMI o equivalente: strategia di riperfusione</h4>
- <div class="tl" style="margin:6px 0">
- <span class="t">≤10 min</span><span>PCM → diagnosi ECG</span>
- <span class="t">≤60 min</span><span>diagnosi → guida, se il paziente è già nel centro con emodinamica</span>
- <span class="t">≤90 min</span><span>diagnosi → guida, se trasferito</span>
- <span class="t">&gt;120 min</span><span>ritardo atteso → fibrinolisi entro 10 min (se &lt;12 h e nessuna controindicazione), poi trasferimento</span></div>
- <ul class="small">
- <li><a href="#" data-go="ecg">Localizza parete e coronaria</a> e cerca le complicanze attese (infarto VD nell'inferiore).</li>
- <li>Equivalenti da riconoscere: <a href="#" data-go="equiv">de Winter, posteriore, BBS/pacing con Sgarbossa, aVR, T iperacute</a>.</li>
- <li><b>Terapia iniziale</b> (secondo protocollo locale e in accordo con l'emodinamista): aspirina 150–300 mg per os (75–250 mg ev); eparina non frazionata 70–100 UI/kg ev; inibitore P2Y12 (prasugrel 60 mg o ticagrelor 180 mg, pretrattamento da considerare); O₂ solo se SpO₂ &lt;90%; nitrati se PA adeguata e senza infarto VD; oppioidi ev per il dolore severo.</li>
- <li>Prima di dare antitrombotici, considera la dissezione aortica.</li></ul></div>`,
- nste:`<div class="box b-amber"><h4>Sospetta NSTE-SCA</h4>
- <ol class="small">
- <li>Ripeti l'ECG (ogni 15–30 min se il dolore persiste) e cerca gli <a href="#" data-go="equiv">equivalenti OMI</a>: posteriore, de Winter, Wellens.</li>
- <li><a href="#" data-go="trop">Troponina hs con algoritmo 0h/1h</a> (o 0h/2h).</li>
- <li><a href="#" data-go="score">Stratifica il rischio</a>: molto alto → &lt;2 h; alto (NSTEMI, alterazioni ST/T dinamiche, GRACE &gt;140) → &lt;24 h; altrimenti strategia selettiva.</li>
- <li>Aspirina; anticoagulazione parenterale alla diagnosi. Il pretrattamento di routine con P2Y12 non è raccomandato se la coronarografia è prevista entro 24 h.</li>
- <li>Troponina alta senza chiaro quadro coronarico: pensa a IM di tipo 2 e ai <a href="#" data-go="ddx">simulatori</a>.</li></ol></div>`
-};
-$$("#pathChoice button").forEach(b=>b.addEventListener("click",()=>{$$("#pathChoice button").forEach(x=>x.classList.toggle("sel",x===b));$("#pathOut").innerHTML=PATH[b.dataset.p];}));
-
-/* ---------- timer ---------- */
-const TK="sca_fmc", DK="sca_dx";
-const LS={m:{},get(k){try{return localStorage.getItem(k)}catch(e){return this.m[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){this.m[k]=String(v)}},del(k){try{localStorage.removeItem(k)}catch(e){delete this.m[k]}}};
-function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));const m=Math.floor(s/60),ss=s%60;return (m<100?String(m).padStart(2,"0"):m)+":"+String(ss).padStart(2,"0");}
-function tick(){
-  const t0=+LS.get(TK)||0, dx=+LS.get(DK)||0;
-  if(!t0){$("#tmr").textContent="00:00";$("#tInfo").innerHTML="";return;}
-  const now=Date.now(), el=now-t0;
-  $("#tmr").textContent=fmt(el);
-  let h=`PCM alle ${new Date(t0).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}. `;
-  if(dx){const d=dx-t0, sd=now-dx;
-    h+=`Diagnosi a ${fmt(d)} min dal PCM <span class="${d<=600000?"ok":"ko"}">(${d<=600000?"entro":"oltre"} i 10 min)</span>.<br>Dalla diagnosi: <b>${fmt(sd)}</b>. Obiettivo guida ≤60 min (hub) o ≤90 min (trasferito): ${sd<=3600000?'<span class="ok">nei tempi per entrambi</span>':sd<=5400000?'<span class="ko">oltre 60 min</span>':'<span class="ko">oltre 90 min</span>'}. Fibrinolisi, se scelta, entro 10 min dalla diagnosi.`;}
-  else h+= el<=600000?`ECG e diagnosi entro ${fmt(600000-el)}.`:`<span class="ko">Oltre i 10 min per la diagnosi ECG.</span>`;
-  $("#tInfo").innerHTML=h;
-}
-$("#tStart").addEventListener("click",()=>{if(!LS.get(TK))LS.set(TK,Date.now());tick();});
-$("#tDx").addEventListener("click",()=>{if(!LS.get(TK))LS.set(TK,Date.now());LS.set(DK,Date.now());tick();});
-$("#tReset").addEventListener("click",()=>{LS.del(TK);LS.del(DK);tick();});
-setInterval(tick,1000);tick();
-
-/* ---------- troponin ---------- */
-const AS=[
- ["Roche Elecsys hs-cTnT",5,12,3,52,5],
- ["Abbott Architect hs-cTnI",4,5,2,64,6],
- ["Siemens Atellica IM hs-cTnI",3,6,3,120,12],
- ["Siemens Centaur hs-cTnI",3,6,3,120,12],
- ["Beckman Coulter Access hs-cTnI",4,5,4,50,15],
- ["Ortho Vitros hs-cTnI",1,2,1,40,4],
- ["Singulex Clarity hs-cTnI",1,2,1,30,6],
- ["LSI Medience Pathfast hs-cTnI",3,4,3,90,20],
- ["Quidel TriageTrue hs-cTnI",4,5,3,60,8],
- ["Soglie del mio laboratorio (personalizzate)"]
-];
-$("#assay").innerHTML=AS.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join("");
-function cut(){const i=+$("#assay").value;if(i===AS.length-1){return ["c_vl","c_lo","c_dn","c_hi","c_di"].map(k=>parseFloat($("#"+k).value));}return AS[i].slice(1);}
-function trop(){
-  const i=+$("#assay").value; $("#custom").style.display=i===AS.length-1?"grid":"none";
-  const [vl,lo,dn,hi,di]=cut(), t0=parseFloat($("#t0").value), t1=parseFloat($("#t1").value), late=$("#late").checked;
-  if(i!==AS.length-1) $("#tropTbl").innerHTML=`<div class="tw"><table><tr><th>0h molto basso</th><th>0h basso</th><th>Δ1h no</th><th>0h alto</th><th>Δ1h sì</th></tr><tr><td>&lt;${vl}</td><td>&lt;${lo}</td><td>&lt;${dn}</td><td>≥${hi}</td><td>≥${di}</td></tr></table></div><p class="muted">ng/L. Fonte: ESC 2023, tabella dell'algoritmo 0h/1h.</p>`; else $("#tropTbl").innerHTML="";
-  if([vl,lo,dn,hi,di].some(isNaN)){$("#tropOut").innerHTML=`<div class="box b-grey small">Inserisci le soglie del tuo laboratorio.</div>`;return;}
-  if(isNaN(t0)){$("#tropOut").innerHTML=`<div class="box b-grey small">Inserisci almeno il valore a 0h.</div>`;return;}
-  let out;
-  if(t0>=hi) out=["red","CONFERMA (rule-in)",`0h ≥${hi} ng/L. Alta probabilità di NSTEMI: coronarografia entro 24 h se il quadro clinico è compatibile.`];
-  else if(t0<vl&&late) out=["green","ESCLUSIONE (rule-out) con un solo prelievo",`0h &lt;${vl} ng/L con dolore iniziato da più di 3 ore.`];
-  else if(isNaN(t1)) out=["grey",t0<vl?"Molto basso, ma dolore recente":"In attesa del valore a 1h",t0<vl?`0h &lt;${vl} ng/L ma dolore da meno di 3 ore: serve il prelievo a 1h.`:"Inserisci il valore a 1h."];
-  else{
-    const d=Math.abs(t1-t0);
-    if(d>=di) out=["red","CONFERMA (rule-in)",`Δ1h = ${d.toFixed(1)} ng/L (≥${di}). Alta probabilità di NSTEMI.`];
-    else if(t1>=hi) out=["red","CONFERMA (rule-in)",`Valore a 1h ≥${hi} ng/L.`];
-    else if(t0<lo&&d<dn) out=["green","ESCLUSIONE (rule-out)",`0h &lt;${lo} ng/L e Δ1h = ${d.toFixed(1)} ng/L (&lt;${dn}).`];
-    else out=["amber","OSSERVAZIONE",`Δ1h = ${d.toFixed(1)} ng/L. Né esclusione né conferma: 3ª misurazione a 3 h ed ecocardiogramma; ripeti l'ECG.`];
-  }
-  $("#tropOut").innerHTML=`<div class="box b-${out[0]}"><h4>${out[1]}</h4><p class="small">${out[2]}</p></div>`;
-}
-["#assay","#t0","#t1","#late","#c_vl","#c_lo","#c_dn","#c_hi","#c_di"].forEach(s=>$(s).addEventListener("input",trop));
-$("#late").addEventListener("change",trop);trop();
-
-/* ---------- GRACE ---------- */
-function band(v,arr){for(const [lim,p] of arr){if(v<lim)return p;}return arr[arr.length-1][1];}
-function grace(){
-  const a=parseFloat($("#gAge").value),hr=parseFloat($("#gHR").value),sbp=parseFloat($("#gSBP").value),cr=parseFloat($("#gCr").value);
-  if([a,hr,sbp,cr].some(isNaN)){$("#gOut").innerHTML=`<div class="box b-grey small">Compila età, frequenza, PA sistolica e creatinina.</div>`;return;}
-  let s=band(a,[[30,0],[40,8],[50,25],[60,41],[70,58],[80,75],[90,91],[Infinity,100]])
-   +band(hr,[[50,0],[70,3],[90,9],[110,15],[150,24],[200,38],[Infinity,46]])
-   +band(sbp,[[80,58],[100,53],[120,43],[140,34],[160,24],[200,10],[Infinity,0]])
-   +band(cr,[[.4,1],[.8,4],[1.2,7],[1.6,10],[2,13],[4,21],[Infinity,28]])
-   +(+$("#gK").value)+($("#gArr").checked?39:0)+($("#gST").checked?28:0)+($("#gEnz").checked?14:0);
-  const r=s<=108?["green","basso","&lt;1%"]:s<=140?["amber","intermedio","1–3%"]:["red","alto","&gt;3%"];
-  $("#gOut").innerHTML=`<div class="box b-${r[0]}"><span class="big">${s}</span> punti · rischio <b>${r[1]}</b> (mortalità intraospedaliera ${r[2]} nelle NSTE-SCA)${s>140?`<p class="small"><b>GRACE &gt;140</b>: criterio di rischio alto, coronarografia entro 24 h (ESC 2023).</p>`:""}</div><p class="muted small">Creatinina in µmol/L: dividi per 88,4.</p>`;
-}
-["#gAge","#gHR","#gSBP","#gCr","#gK","#gArr","#gST","#gEnz"].forEach(s=>{$(s).addEventListener("input",grace);$(s).addEventListener("change",grace);});grace();
-
-/* ---------- HEART ---------- */
-function heart(){
-  const s=$$(".hs").reduce((t,e)=>t+(+e.value),0);
-  const r=s<=3?["green","basso","MACE a 6 settimane circa 1–2%: possibile dimissione precoce con troponina negativa"]:s<=6?["amber","intermedio","MACE circa 12–17%: osservazione e approfondimento"]:["red","alto","MACE oltre il 50%: strategia invasiva precoce"];
-  $("#hOut").innerHTML=`<div class="box b-${r[0]}"><span class="big">${s}</span>/10 · rischio <b>${r[1]}</b><p class="small">${r[2]}</p></div>`;
-}
-$$(".hs").forEach(e=>e.addEventListener("change",heart));heart();
+paint();
 })();
 </script>
 </body>
