@@ -72,8 +72,9 @@ input[type=number],select{width:100%;padding:10px;border:1px solid #cdd6de;borde
 .big{font-size:26px;font-weight:800;letter-spacing:-.01em}
 /* lead grid */
 .leads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.leads.six{grid-template-columns:repeat(6,1fr)}
 .leads.extra{grid-template-columns:repeat(5,1fr);margin-top:6px}
-.lead{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 2px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
+.lead{border:2px solid var(--line);background:#fff;border-radius:10px;padding:13px 0;min-height:48px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
 .lead small{display:block;font-size:10.5px;font-weight:600;color:var(--soft);margin-top:1px}
 .lead.up{background:var(--red);border-color:var(--red);color:#fff}
 .lead.up small,.lead.dn small{color:#fff}
@@ -111,8 +112,11 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
 <main>
 <div class="card">
 <p class="muted small" style="margin-top:0">Tocca una derivazione: 1 tocco = <b>ST↑</b>, 2 tocchi = <b>ST↓</b>, 3 tocchi = normale.</p>
-<div class="leads" id="leadsMain"></div>
-<p class="muted small" style="margin:10px 0 2px">Derivazioni destre e posteriori</p>
+<p class="muted small" style="margin:0 0 4px">Derivazioni periferiche</p>
+<div class="leads six" id="leadsMain"></div>
+<p class="muted small" style="margin:10px 0 4px">Derivazioni precordiali</p>
+<div class="leads six" id="leadsPrec"></div>
+<p class="muted small" style="margin:10px 0 4px">Derivazioni destre e posteriori</p>
 <div class="leads extra" id="leadsExtra"></div>
 <label class="row" style="margin-top:8px"><input type="checkbox" id="iii2"><span class="small"><b>ST↑ in III maggiore che in II</b></span></label>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
@@ -149,11 +153,12 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 /* ---------- lead localizer ---------- */
-const MAIN=[["I","lat. alta"],["aVR","dx/ tronco"],["V1","settale"],["V4","anteriore"],["II","inferiore"],["aVL","lat. alta"],["V2","settale"],["V5","lat. bassa"],["III","inferiore"],["aVF","inferiore"],["V3","anteriore"],["V6","lat. bassa"]];
-const EXTRA=[["V3R","VD"],["V4R","VD"],["V7","post."],["V8","post."],["V9","post."]];
+const MAIN=[["I"],["II"],["III"],["aVR"],["aVL"],["aVF"]];
+const PREC=[["V1"],["V2"],["V3"],["V4"],["V5"],["V6"]];
+const EXTRA=[["V3R"],["V4R"],["V7"],["V8"],["V9"]];
 const S={};
-function mk(arr,host){host.innerHTML=arr.map(([l,s])=>`<button class="lead" data-l="${l}">${l}<small>${s}</small></button>`).join("");}
-mk(MAIN,$("#leadsMain"));mk(EXTRA,$("#leadsExtra"));
+function mk(arr,host){host.innerHTML=arr.map(([l,s])=>`<button class="lead" data-l="${l}">${l}</button>`).join("");}
+mk(MAIN,$("#leadsMain"));mk(PREC,$("#leadsPrec"));mk(EXTRA,$("#leadsExtra"));
 function paint(){$$(".lead").forEach(b=>{const v=S[b.dataset.l]||0;b.classList.toggle("up",v===1);b.classList.toggle("dn",v===-1);b.setAttribute("aria-label",b.dataset.l+(v===1?" ST sopraslivellato":v===-1?" ST sottoslivellato":" normale"));});analyze();}
 $$(".lead").forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.l,v=S[l]||0;S[l]=v===0?1:v===1?-1:0;paint();}));
 $("#iii2").addEventListener("change",analyze);
