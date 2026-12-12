@@ -2,13 +2,14 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#8a1c2b">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SCA Rapida">
 <title>Sindromi Coronariche Acute · Identificazione rapida</title>
+<meta name="claude:search" content="Strumento clinico in italiano per riconoscere rapidamente le sindromi coronariche acute. Si toccano le derivazioni ECG con ST sopra o sottoslivellato per ottenere parete, coronaria probabile, reciproci e complicanze; include equivalenti STEMI, algoritmo troponina 0h/1h, punteggi GRACE e HEART e tempi di riperfusione. Schede a tab con tracciati ECG schematici.">
 <style>
 :root{
 --bg:#f4f6f8;--card:#fff;--ink:#1a2733;--soft:#5b6b78;--line:#e2e8ee;
@@ -480,7 +481,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 function showTab(t){
   $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   $$("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));
-  if(location.hash!=="#"+t) history.replaceState(null,"","#"+t);
+  try{if(location.hash!=="#"+t) history.replaceState(null,"","#"+t);}catch(e){}
   window.scrollTo({top:0});
 }
 $$("#tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));
@@ -694,9 +695,10 @@ $$("#pathChoice button").forEach(b=>b.addEventListener("click",()=>{$$("#pathCho
 
 /* ---------- timer ---------- */
 const TK="sca_fmc", DK="sca_dx";
+const LS={m:{},get(k){try{return localStorage.getItem(k)}catch(e){return this.m[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){this.m[k]=String(v)}},del(k){try{localStorage.removeItem(k)}catch(e){delete this.m[k]}}};
 function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));const m=Math.floor(s/60),ss=s%60;return (m<100?String(m).padStart(2,"0"):m)+":"+String(ss).padStart(2,"0");}
 function tick(){
-  const t0=+localStorage.getItem(TK)||0, dx=+localStorage.getItem(DK)||0;
+  const t0=+LS.get(TK)||0, dx=+LS.get(DK)||0;
   if(!t0){$("#tmr").textContent="00:00";$("#tInfo").innerHTML="";return;}
   const now=Date.now(), el=now-t0;
   $("#tmr").textContent=fmt(el);
@@ -706,9 +708,9 @@ function tick(){
   else h+= el<=600000?`ECG e diagnosi entro ${fmt(600000-el)}.`:`<span class="ko">Oltre i 10 min per la diagnosi ECG.</span>`;
   $("#tInfo").innerHTML=h;
 }
-$("#tStart").addEventListener("click",()=>{if(!localStorage.getItem(TK))localStorage.setItem(TK,Date.now());tick();});
-$("#tDx").addEventListener("click",()=>{if(!localStorage.getItem(TK))localStorage.setItem(TK,Date.now());localStorage.setItem(DK,Date.now());tick();});
-$("#tReset").addEventListener("click",()=>{localStorage.removeItem(TK);localStorage.removeItem(DK);tick();});
+$("#tStart").addEventListener("click",()=>{if(!LS.get(TK))LS.set(TK,Date.now());tick();});
+$("#tDx").addEventListener("click",()=>{if(!LS.get(TK))LS.set(TK,Date.now());LS.set(DK,Date.now());tick();});
+$("#tReset").addEventListener("click",()=>{LS.del(TK);LS.del(DK);tick();});
 setInterval(tick,1000);tick();
 
 /* ---------- troponin ---------- */
