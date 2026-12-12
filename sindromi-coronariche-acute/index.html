@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a1c2b">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>STEMI: parete e coronaria</title>
+<meta name="claude:search" content="Localizzatore ECG in italiano per lo STEMI: si toccano le derivazioni con ST sopraslivellato o sottoslivellato e lo strumento indica parete infartuata, coronaria probabile, reciproci attesi e complicanze da aspettarsi. Una sola schermata con griglia delle 12 derivazioni più destre e posteriori e tabella di riferimento parete-coronaria.">
+<style>
+:root{color-scheme:light;
+--bg:#f4f6f8;--card:#fff;--ink:#1a2733;--soft:#5b6b78;--line:#e2e8ee;
+--accent:#0f6e6c;--accent-d:#0b524f;
+--red:#b3192e;--red-bg:#fdecee;--amber:#9a5b00;--amber-bg:#fff4e0;--green:#16794a;--green-bg:#e6f5ec;--blue:#1d5fa8;--blue-bg:#e8f0fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#5e0f1c,#8a1c2b 55%,#a8283a);color:#fff;padding:22px 18px 18px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:#f6d9dd;font-size:13.5px}
+header a.back{color:#f6d9dd;font-size:12.5px;text-decoration:none;display:inline-block;margin-bottom:6px}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+nav .tabs{display:flex;overflow-x:auto;gap:4px;padding:8px 10px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+nav .tabs::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#f7f9fa;color:var(--ink);padding:8px 12px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--red);border-color:var(--red);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
+section.tab{display:none}
+section.tab.on{display:block}
+h2{font-size:19px;margin:6px 0 10px}
+h3{font-size:16px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.card h3:first-child{margin-top:0}
+.muted{color:var(--soft);font-size:13.5px}
+.small{font-size:12.5px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0}
+.p-red{background:var(--red-bg);color:var(--red)}
+.p-amber{background:var(--amber-bg);color:var(--amber)}
+.p-green{background:var(--green-bg);color:var(--green)}
+.p-blue{background:var(--blue-bg);color:var(--blue)}
+.box{border-radius:12px;padding:12px 14px;margin:10px 0;border:1px solid}
+.b-red{background:var(--red-bg);border-color:#f3c2c9}
+.b-amber{background:var(--amber-bg);border-color:#f1d6a5}
+.b-green{background:var(--green-bg);border-color:#bfe3cd}
+.b-blue{background:var(--blue-bg);border-color:#c6d8f1}
+.b-grey{background:#f2f4f6;border-color:var(--line)}
+.box h4{margin:0 0 4px;font-size:15px}
+.box p{margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7f9fa;font-size:12.5px;text-transform:uppercase;letter-spacing:.02em;color:var(--soft)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.choice button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:inherit;cursor:pointer}
+.choice button b{display:block;font-size:15px;margin-bottom:2px}
+.choice button.sel{border-color:var(--red);background:var(--red-bg)}
+.choice button.c-red b{color:var(--red)}.choice button.c-amber b{color:var(--amber)}.choice button.c-blue b{color:var(--blue)}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.row:last-child{border-bottom:0}
+label.row input{margin-top:4px;transform:scale(1.2)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.form label{font-size:12.5px;color:var(--soft);font-weight:600;display:block}
+input[type=number],select{width:100%;padding:10px;border:1px solid #cdd6de;border-radius:10px;font:inherit;font-size:16px;background:#fff;margin-top:3px}
+.result{font-size:15px;font-weight:600}
+.big{font-size:26px;font-weight:800;letter-spacing:-.01em}
+/* lead grid */
+.leads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.leads.six{grid-template-columns:repeat(6,1fr)}
+.leads.extra{grid-template-columns:repeat(5,1fr);margin-top:6px}
+.lead{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;min-height:52px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
+.lead small{display:block;font-size:10px;letter-spacing:-.01em;font-weight:600;color:var(--soft);margin-top:1px}
+.lead.up{background:var(--red);border-color:var(--red);color:#fff}
+.lead.up small,.lead.dn small{color:#fff}
+.lead.dn{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .l-up::before{background:var(--red)}.legend .l-dn::before{background:var(--blue)}.legend .l-no::before{background:#fff;border:2px solid var(--line)}
+.btn{-webkit-appearance:none;appearance:none;display:inline-block;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.red{background:var(--red)}
+.ecg{width:100%;height:auto;display:block;background:#fff8f8;border:1px solid #f1d0d4;border-radius:8px}
+.ecg-cap{font-size:11.5px;color:var(--soft);margin:3px 0 8px}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 10px}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"＋";color:var(--soft)}
+details[open]>summary::after{content:"－"}
+details .in{padding:0 14px 12px}
+.timer{font-variant-numeric:tabular-nums}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.tl .t{font-weight:800;color:var(--red);white-space:nowrap}
+.ok{color:var(--green);font-weight:700}.ko{color:var(--red);font-weight:700}
+.note{font-size:12.5px;color:var(--soft);background:#fff;border:1px dashed #cdd6de;border-radius:12px;padding:10px 12px;margin-top:16px}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
+.lead{-webkit-appearance:none;appearance:none;color:#1a2733;-webkit-text-fill-color:currentColor}
+.lead .nm{display:block;white-space:nowrap;color:inherit;font-size:inherit;line-height:1.2}
+.lead.up,.lead.dn{color:#fff}
+@media (max-width:420px){.lead{font-size:13.5px;padding:9px 0}h2{font-size:18px}}
+@media print{nav,.noprint{display:none}section.tab{display:block}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="https://vpennestri-lab.github.io/">← App Cliniche</a>
+<h1>STEMI: parete e coronaria</h1>
+<p>Segna le derivazioni con ST alterato: parete, coronaria probabile, reciproci e complicanze</p>
+</header>
+<main>
+<div class="card">
+<p class="muted small" style="margin-top:0">Tocca una derivazione: 1 tocco = <b>ST↑</b>, 2 tocchi = <b>ST↓</b>, 3 tocchi = normale.</p>
+<p class="muted small" style="margin:0 0 4px">Derivazioni periferiche</p>
+<div class="leads six" id="leadsMain"></div>
+<p class="muted small" style="margin:10px 0 4px">Derivazioni precordiali</p>
+<div class="leads six" id="leadsPrec"></div>
+<p class="muted small" style="margin:10px 0 4px">Derivazioni destre e posteriori</p>
+<div class="leads extra" id="leadsExtra"></div>
+<label class="row" style="margin-top:8px"><input type="checkbox" id="iii2"><span class="small"><b>ST↑ in III maggiore che in II</b></span></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
+<button class="btn ghost" id="clearLeads">Azzera</button>
+<button class="btn ghost" data-ex="ant">Es. anteriore</button>
+<button class="btn ghost" data-ex="inf">Es. inferiore + VD</button>
+<button class="btn ghost" data-ex="post">Es. posteriore</button>
+</div>
+<div id="leadOut"></div>
+<p class="muted small" style="margin-bottom:0"><b>Soglie ST↑ al punto J</b> in ≥2 derivazioni contigue: V2–V3 ≥2 mm (uomo ≥40 anni), ≥2,5 mm (uomo &lt;40), ≥1,5 mm (donna); altre derivazioni ≥1 mm; V7–V9 e V3R–V4R ≥0,5 mm.</p>
+</div>
+
+<div class="card">
+<h3>Tabella di riferimento</h3>
+<div class="tw"><table>
+<tr><th>ST↑ in</th><th>Parete</th><th>Coronaria abituale</th><th>Reciproci tipici</th></tr>
+<tr><td>V1–V2</td><td>Settale</td><td>IVA (rami settali)</td><td>–</td></tr>
+<tr><td>V3–V4</td><td>Anteriore</td><td>IVA</td><td>II, III, aVF (se prossimale)</td></tr>
+<tr><td>V1–V6 + I, aVL</td><td>Anteriore estesa</td><td>IVA prossimale</td><td>II, III, aVF</td></tr>
+<tr><td>I, aVL</td><td>Laterale alta</td><td>1ª diagonale, 1° marginale o ramo intermedio</td><td>III, aVF</td></tr>
+<tr><td>V5–V6 (± I, aVL)</td><td>Laterale bassa</td><td>Circonflessa o diagonale</td><td>III, aVF</td></tr>
+<tr><td>II, III, aVF</td><td>Inferiore</td><td>Coronaria destra (~80%); circonflessa se dominanza sinistra</td><td>I, aVL (± V1–V3 se posteriore)</td></tr>
+<tr><td>V3R–V4R (± V1)</td><td>Ventricolo destro</td><td>Coronaria destra prossimale</td><td>–</td></tr>
+<tr><td>V7–V9</td><td>Posteriore (infero-basale)</td><td>Circonflessa o coronaria destra (PL/IVP)</td><td>V1–V3: ST↓, R alta, T positiva</td></tr>
+<tr><td>aVR (± V1) con ST↓ in ≥6 derivazioni</td><td>Ischemia diffusa</td><td>Tronco comune, trivasale (o causa non coronarica)</td><td>–</td></tr>
+</table></div>
+<p class="muted small">Sono schemi abituali: anatomia, dominanza e circoli collaterali variano. L'arteria colpevole la conferma la coronarografia.</p>
+</div>
+<p class="note">Fonti: linee guida ESC 2023 sulle sindromi coronariche acute; 4ª Definizione Universale di IM (2018). Strumento di consultazione: non sostituisce la lettura esperta dell'ECG, il giudizio clinico né i protocolli locali. Valido senza blocco di branca sinistra, ritmo da pacemaker o ipertrofia VS.</p>
+</main>
+<footer>vpennestri-lab · Vincenzo Pennestrì · v1 · 12/12/2026</footer>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+/* ---------- lead localizer ---------- */
+const MAIN=[["I","lat. alta"],["II","inferiore"],["III","inferiore"],["aVR","diffusa"],["aVL","lat. alta"],["aVF","inferiore"]];
+const PREC=[["V1","settale"],["V2","settale"],["V3","anteriore"],["V4","anteriore"],["V5","laterale"],["V6","laterale"]];
+const EXTRA=[["V3R","VD"],["V4R","VD"],["V7","posteriore"],["V8","posteriore"],["V9","posteriore"]];
+const S={};
+function mk(arr,host){host.innerHTML=arr.map(([l,s])=>`<button class="lead" data-l="${l}"><span class="nm">${l}</span><small>${s}</small></button>`).join("");}
+mk(MAIN,$("#leadsMain"));mk(PREC,$("#leadsPrec"));mk(EXTRA,$("#leadsExtra"));
+function paint(){$$(".lead").forEach(b=>{const v=S[b.dataset.l]||0;b.classList.toggle("up",v===1);b.classList.toggle("dn",v===-1);b.querySelector(".nm").textContent=b.dataset.l+(v===1?" ↑":v===-1?" ↓":"");b.setAttribute("aria-label",b.dataset.l+(v===1?" ST sopraslivellato":v===-1?" ST sottoslivellato":" normale"));});analyze();}
+$$(".lead").forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.l,v=S[l]||0;S[l]=v===0?1:v===1?-1:0;paint();}));
+$("#iii2").addEventListener("change",analyze);
+$("#clearLeads").addEventListener("click",()=>{for(const k in S)delete S[k];$("#iii2").checked=false;paint();});
+const EXS={ant:{V1:1,V2:1,V3:1,V4:1,I:1,aVL:1,II:-1,III:-1,aVF:-1},inf:{II:1,III:1,aVF:1,I:-1,aVL:-1,V1:1,V4R:1,_iii:1},post:{V1:-1,V2:-1,V3:-1,V7:1,V8:1,V9:1},lm:{aVR:1,V1:1,I:-1,II:-1,III:-1,aVF:-1,V3:-1,V4:-1,V5:-1,V6:-1}};
+$$("[data-ex]").forEach(b=>b.addEventListener("click",()=>{for(const k in S)delete S[k];const e=EXS[b.dataset.ex];for(const k in e)if(k[0]!=="_")S[k]=e[k];$("#iii2").checked=!!e._iii;paint();}));
+
+const COMP={
+ ant:"Shock cardiogeno, scompenso acuto, TV/FV, BAV infranodale e blocchi di branca nuovi (pacing), aneurisma e trombo del VS, rottura del setto o della parete libera.",
+ inf:"Bradicardia e BAV nodale (atropina, di solito transitorio), Bezold-Jarisch, infarto VD, insufficienza mitralica da muscolo papillare posteromediale.",
+ rv:"Ipotensione precarico-dipendente: evita nitrati e diuretici, boli di fluidi cauti, mantieni la sincronia AV, inotropi se refrattario.",
+ lat:"Disfunzione VS, insufficienza mitralica, FA. La parete è spesso sottostimata all'ECG: usa l'ecocardiogramma.",
+ post:"Insufficienza mitralica (papillare posteromediale), diagnosi spesso tardiva.",
+ lm:"Shock cardiogeno, arresto cardiaco, mortalità molto alta: supporto emodinamico e consulenza cardiochirurgica."
+};
+function analyze(){
+  const U=l=>S[l]===1, D=l=>S[l]===-1;
+  const adj=(seq,f)=>seq.some((l,i)=>i<seq.length-1&&f(l)&&f(seq[i+1]));
+  const cnt=(seq,f)=>seq.filter(f).length;
+  const STD=["I","II","III","aVL","aVF","V1","V2","V3","V4","V5","V6"];
+  const anyMarked=Object.values(S).some(v=>v);
+  if(!anyMarked){$("#leadOut").innerHTML=`<div class="box b-grey small">Segna le derivazioni con ST↑ o ST↓ per ottenere parete, coronaria probabile, reciproci attesi e complicanze.</div>`;return;}
+  const ant=adj(["V1","V2","V3","V4"],U), inf=cnt(["II","III","aVF"],U)>=2, hiLat=U("I")&&U("aVL"), loLat=U("V5")&&U("V6")||(U("V4")&&U("V5")&&!ant);
+  const post=adj(["V7","V8","V9"],U), rv=U("V4R")||U("V3R"), nDn=cnt(STD,D), lm=U("aVR")&&nDn>=6;
+  const mirror=!ant&&!lm&&adj(["V1","V2","V3","V4"],D);
+  const saf=U("I")&&U("aVL")&&U("V2")&&D("III")&&!U("V3")&&!U("V4");
+  const F=[];
+  const recipLine=(exp)=>{const found=exp.filter(D), miss=exp.filter(l=>!D(l));return `<b>Reciproci attesi:</b> ${exp.join(", ")} — ${found.length?`<span class="ok">presenti in ${found.join(", ")}</span>`:`<span class="muted">non segnati</span>`}${found.length&&miss.length?` (non in ${miss.join(", ")})`:""}. ${found.length?"Il reciproco aumenta la specificità per occlusione rispetto ai simulatori.":"La loro assenza non esclude l'infarto, ma impone di considerare i simulatori."}`;};
+
+  if(lm) F.push({lv:"red",t:"ST↓ diffuso con ST↑ in aVR",ar:"Tronco comune, malattia trivasale o IVA prossimale, oppure ischemia diffusa non coronarica",d:[`ST↓ in ${nDn} derivazioni con ST↑ in aVR${U("V1")?" e V1":""}.`,"Se instabile: coronarografia immediata (rischio molto alto)."],c:COMP.lm});
+  if(saf) F.push({lv:"red",t:"Laterale alta: segno della bandiera sudafricana",ar:"1ª diagonale dell'IVA",d:["ST↑ in I, aVL, V2 con ST↓ in III."],c:COMP.lat});
+  if(ant){
+    const prox=U("aVR")||U("I")||U("aVL")||D("II")||D("III")||D("aVF");
+    const ext=(U("V5")||U("V6"))&&(U("I")||U("aVL"));
+    let name=ext?"Anteriore estesa":(hiLat&&!U("V5")&&!U("V6"))?"Anteriore con estensione laterale alta":(U("V5")||U("V6"))?"Antero-laterale":(U("V1")&&U("V2")&&!U("V3")&&!U("V4"))?"Settale":"Anteriore / antero-settale";
+    let ar, d=[];
+    if(inf&&rv){ar="Coronaria destra prossimale con infarto VD (l'ST↑ in V1–V3 può simulare un anteriore), oppure IVA distale \"wrap-around\"";d.push("Se l'ST↑ in V1 è maggiore che in V2–V3 e V4R è positiva, è più probabile la coronaria destra.");}
+    else if(inf){ar="IVA distale \"wrap-around\" (supera l'apice e irrora la parete inferiore)";d.push("Più raramente: coronaria destra prossimale con infarto VD. Registra V4R.");}
+    else ar=prox?"IVA prossimale (prima della 1ª diagonale e del 1° settale)":"IVA medio-distale";
+    if(prox&&!inf) d.push("Segni di prossimalità: "+[U("aVR")&&"ST↑ in aVR",(U("I")||U("aVL"))&&"ST↑ in I/aVL",(D("II")||D("III")||D("aVF"))&&"ST↓ inferiore"].filter(Boolean).join(", ")+".");
+    F.push({lv:"red",t:"STEMI "+name.toLowerCase(),ar,d,r:inf?null:["II","III","aVF"],c:COMP.ant});
+  }
+  if(inf){
+    let rca=0,lcx=0;
+    if($("#iii2").checked)rca+=2; if(D("aVL"))rca+=1; if(D("I"))rca+=1; if(rv)rca+=2; if(U("V1"))rca+=1;
+    if(U("I")||U("aVL"))lcx+=2; if(loLat)lcx+=1; if(post||mirror)lcx+=1; if(!$("#iii2").checked&&!D("I")&&!D("aVL"))lcx+=1;
+    const ext=[(loLat||hiLat)&&"laterale",(post||mirror)&&"posteriore",rv&&"ventricolo destro"].filter(Boolean);
+    const ar=ant?"vedi sopra":(rca>=lcx?`Coronaria destra${rv?" prossimale":""} (più probabile: ${rca} vs ${lcx} indizi)`:`Circonflessa, specie se dominanza sinistra (${lcx} vs ${rca} indizi a favore della destra)`);
+    const d=[];
+    if(!ant) d.push("A favore della destra: ST↑ III &gt; II, ST↓ in I e aVL, ST↑ in V1 o V4R. A favore della circonflessa: ST↑ II ≥ III, I e aVL isoelettrici o sopraslivellati, ST↑ in V5–V6, infarto posteriore associato.");
+    if(!rv) d.push("<b>Registra V3R–V4R</b> per escludere un infarto del VD.");
+    if(mirror&&!post) d.push("ST↓ in V1–V3: probabile estensione posteriore. <b>Registra V7–V9</b>.");
+    if(!ant) F.push({lv:"red",t:"STEMI inferiore"+(ext.length?" con estensione "+ext.join(", "):""),ar,d,r:["I","aVL"],c:COMP.inf+(rv?" "+COMP.rv:"")});
+  }
+  if((hiLat||loLat)&&!ant&&!inf&&!saf){
+    F.push({lv:"red",t:"STEMI laterale"+(hiLat&&!loLat?" alto":(!hiLat&&loLat?" basso":"")),ar:hiLat&&!loLat?"1ª diagonale, 1° marginale o ramo intermedio":"Circonflessa (marginale ottuso) o diagonale",d:["Territorio spesso con ECG poco eclatante: confronta con tracciati seriali e V7–V9."],r:["III","aVF"],c:COMP.lat});
+  }
+  if(post) F.push({lv:"red",t:"STEMI posteriore (confermato in V7–V9)",ar:"Circonflessa o coronaria destra (ramo postero-laterale o interventricolare posteriore)",d:["ESC 2023: l'infarto posteriore isolato va trattato come STEMI."],r:["V1","V2","V3"],c:COMP.post});
+  else if(mirror&&!inf) F.push({lv:"amber",t:"Sospetto infarto posteriore",ar:"Circonflessa o coronaria destra",d:["ST↓ in V1–V3/V4 senza ST↑ anteriore: può essere l'immagine speculare di un ST↑ posteriore.","<b>Registra V7–V9</b>: ST↑ ≥0,5 mm (≥1 mm nell'uomo &lt;40 anni) conferma. R alta in V2 e T positiva aumentano il sospetto."],c:COMP.post});
+  if(rv&&!inf) F.push({lv:"amber",t:"ST↑ nelle derivazioni destre",ar:"Coronaria destra prossimale",d:["Un infarto VD isolato è raro: cerca l'ST↑ inferiore e valuta l'embolia polmonare."],c:COMP.rv});
+
+  const stemi=F.some(f=>f.lv==="red"&&f.t.startsWith("STEMI"));
+  if(!F.length){
+    const ups=Object.keys(S).filter(U);
+    if(ups.length) F.push({lv:"amber",t:"ST↑ non in derivazioni contigue",ar:"Non localizzabile",d:[`ST↑ in ${ups.join(", ")}: il criterio richiede ≥2 derivazioni contigue.`,"Ripeti l'ECG, aggiungi derivazioni destre e posteriori, cerca T iperacute e reciproci. Considera i simulatori."]});
+    else F.push({lv:"amber",t:"Solo sottoslivellamento ST",ar:"Il sottoslivellamento non indica la coronaria colpevole",d:[`ST↓ in ${Object.keys(S).filter(D).join(", ")}: ischemia subendocardica, quadro di NSTE-SCA.`,"Escludi un infarto posteriore (V7–V9) e il pattern di de Winter. Troponina hs 0/1h ed ECG seriati.",nDn>=6?"ST↓ in ≥6 derivazioni: controlla aVR.":""].filter(Boolean)});
+  }
+  let h="";
+  if(stemi) h+=`<div class="box b-red"><h4>Criterio STEMI soddisfatto (se l'ampiezza supera le soglie)</h4><p class="small">Attiva la rete per la PCI primaria (diagnosi→guida ≤60 min nel centro hub, ≤90 min se trasferito).</p></div>`;
+  h+=F.map(f=>`<div class="box b-${f.lv==="red"?"red":"amber"}"><h4>${f.t}</h4>
+  <p class="small"><b>Coronaria probabile:</b> ${f.ar}</p>
+  ${f.d&&f.d.length?`<ul class="small">${f.d.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+  ${f.r?`<p class="small">${recipLine(f.r)}</p>`:""}
+  ${f.c?`<p class="small"><b>Complicanze da aspettarsi:</b> ${f.c}</p>`:""}</div>`).join("");
+  $("#leadOut").innerHTML=h;
+}
+paint();
+paint();
+})();
+</script>
+</body>
+</html>
