@@ -9,7 +9,7 @@
 <title>STEMI: parete e coronaria</title>
 <meta name="claude:search" content="Localizzatore ECG in italiano per lo STEMI: si toccano le derivazioni con ST sopraslivellato o sottoslivellato e lo strumento indica parete infartuata, coronaria probabile, reciproci attesi e complicanze da aspettarsi. Una sola schermata con griglia delle 12 derivazioni più destre e posteriori e tabella di riferimento parete-coronaria.">
 <style>
-:root{
+:root{color-scheme:light;
 --bg:#f4f6f8;--card:#fff;--ink:#1a2733;--soft:#5b6b78;--line:#e2e8ee;
 --accent:#0f6e6c;--accent-d:#0b524f;
 --red:#b3192e;--red-bg:#fdecee;--amber:#9a5b00;--amber-bg:#fff4e0;--green:#16794a;--green-bg:#e6f5ec;--blue:#1d5fa8;--blue-bg:#e8f0fb;
@@ -82,7 +82,7 @@ input[type=number],select{width:100%;padding:10px;border:1px solid #cdd6de;borde
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin:8px 0}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 .legend .l-up::before{background:var(--red)}.legend .l-dn::before{background:var(--blue)}.legend .l-no::before{background:#fff;border:2px solid var(--line)}
-.btn{display:inline-block;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn{-webkit-appearance:none;appearance:none;display:inline-block;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px}
 .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
 .btn.red{background:var(--red)}
 .ecg{width:100%;height:auto;display:block;background:#fff8f8;border:1px solid #f1d0d4;border-radius:8px}
@@ -99,7 +99,9 @@ details .in{padding:0 14px 12px}
 .ok{color:var(--green);font-weight:700}.ko{color:var(--red);font-weight:700}
 .note{font-size:12.5px;color:var(--soft);background:#fff;border:1px dashed #cdd6de;border-radius:12px;padding:10px 12px;margin-top:16px}
 footer{text-align:center;font-size:12px;color:var(--soft);padding:20px}
-.lead .nm{white-space:nowrap}
+.lead{-webkit-appearance:none;appearance:none;color:#1a2733;-webkit-text-fill-color:currentColor}
+.lead .nm{display:block;white-space:nowrap;color:inherit;font-size:inherit;line-height:1.2}
+.lead.up,.lead.dn{color:#fff}
 @media (max-width:420px){.lead{font-size:13.5px;padding:9px 0}h2{font-size:18px}}
 @media print{nav,.noprint{display:none}section.tab{display:block}}
 </style>
